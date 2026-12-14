@@ -406,12 +406,7 @@ kbd{font-family:var(--f-mono);font-size:13px;border:2px solid var(--ink);border-
 @keyframes impact{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(3.2)}}
 @media (pointer:coarse){.sim-stage{cursor:default}}
 /* touch controls: drag on the stage to aim, big button to shoot */
-.touch-pad{display:none;padding:12px;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.touch-pad p{color:var(--paper);opacity:.8;font-size:13.5px;line-height:1.4;margin-bottom:10px}
-.fire-btn{width:100%;justify-content:center;min-height:64px;font-size:22px;-webkit-touch-callout:none}
-.fire-btn:disabled{opacity:.45}
-.sim.touch .touch-pad{display:block}
-.sim.touch .sim-stage.live{touch-action:none}
+.sim-stage.live{touch-action:none}
 .sim.touch .lens{width:150px;height:150px;margin:-75px 0 0 -75px}
 .tracer{stroke:#FFE7A6;stroke-width:3;stroke-linecap:round;animation:tracer .16s linear forwards}
 @keyframes tracer{to{opacity:0;stroke-width:.5}}

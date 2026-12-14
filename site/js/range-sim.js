@@ -328,7 +328,7 @@
   function finish() {
     state = 'done';
     stage.classList.remove('live');
-    fireBtn.disabled = true;
+    drag = null;
     const time = ((tEnd - t0) / 1000).toFixed(1);
     ui.time.textContent = time;
     const [, rank, note] = RANKS.find(r => score >= r[0]);
@@ -343,6 +343,7 @@
   }
 
   function reset() {
+    drag = null;
     shots = 0; hits = 0; score = 0; t0 = 0;
     scene.querySelectorAll('.decal').forEach(n => n.remove());
     targets.forEach(t => { if ('down' in t) { t.down = false; t.node.classList.remove('down'); t.node.style.fill = ''; } });
@@ -356,23 +357,13 @@
     startOv.hidden = true; endOv.hidden = true;
     state = 'live';
     stage.classList.add('live');
-    fireBtn.disabled = false;
     SFX.rack();
     stage.focus({ preventScroll: true });
   }
 
   /* ================= INPUT ================= */
-  /* touch: dragging moves the crosshair like a trackpad (the finger never has to cover
-     the target) and a separate button fires */
-  const pad = document.createElement('div');
-  pad.className = 'touch-pad';
-  pad.innerHTML = '<p>Prevuci prstom po slici da nanišaniš, pa pritisni dugme.</p><button type="button" class="btn btn-signal fire-btn" disabled>Pali</button>';
-  stage.after(pad);
-  const fireBtn = $('.fire-btn', pad);
   function touchMode() { isTouch = true; sim.classList.add('touch'); }
   if (matchMedia('(pointer:coarse)').matches) touchMode();
-  fireBtn.addEventListener('pointerdown', e => { e.preventDefault(); touchMode(); fire(); });
-  fireBtn.addEventListener('click', e => { if (e.detail === 0) fire(); }); // keyboard and screen readers
   /* keep the crosshair inside the part of the scene that is on screen */
   function moveAim(dx, dy) {
     const r = stage.getBoundingClientRect(), a = toScene(r.left, r.top), b = toScene(r.right, r.bottom);
@@ -380,12 +371,15 @@
     aim.y = Math.max(a.y, Math.min(b.y, aim.y + dy));
   }
   let drag = null;
+  function moveTouchAim(e) {
+    const k = (scoped ? .5 : 1) / ctm().a;
+    moveAim((e.clientX - drag.x) * k, (e.clientY - drag.y) * k);
+    drag.x = e.clientX; drag.y = e.clientY;
+  }
   stage.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') {
       if (!drag || e.pointerId !== drag.id || state !== 'live') return;
-      const k = (scoped ? .5 : 1) / ctm().a; // finer aim through the scope
-      moveAim((e.clientX - drag.x) * k, (e.clientY - drag.y) * k);
-      drag.x = e.clientX; drag.y = e.clientY;
+      moveTouchAim(e);
       return;
     }
     isTouch = false;
@@ -393,8 +387,10 @@
     aim.x = p.x; aim.y = p.y;
   });
   stage.addEventListener('pointerdown', e => {
-    if (state !== 'live' || e.target.closest('.sim-overlay')) return;
+    if (state !== 'live' || shots >= ROUNDS || drag || e.target.closest('.sim-overlay')) return;
     if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+      if (!e.isPrimary || e.button !== 0) return;
+      e.preventDefault();
       touchMode();
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
       stage.setPointerCapture(e.pointerId);
@@ -403,8 +399,15 @@
     if (e.button === 0) { e.preventDefault(); isTouch = false; fire(); }
   });
   const endDrag = e => { if (drag && e.pointerId === drag.id) drag = null; };
-  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointerup', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    moveTouchAim(e);
+    endDrag(e);
+    touchMode();
+    fire();
+  });
   stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('lostpointercapture', endDrag);
   stage.addEventListener('contextmenu', e => { if (state === 'live') { e.preventDefault(); if (!sim.classList.contains('touch')) setScope(!scoped); } });
   stage.addEventListener('keydown', e => {
     if (state !== 'live') return;
@@ -420,7 +423,7 @@
   const overStage = () => stage.matches(':hover') || document.activeElement === stage;
   addEventListener('keydown', e => { if (e.key === 'Shift' && state === 'live' && overStage()) holding = true; });
   addEventListener('keyup', e => { if (e.key === 'Shift') holding = false; });
-  addEventListener('blur', () => { holding = false; });
+  addEventListener('blur', () => { holding = false; drag = null; });
 
   function setScope(on) {
     scoped = on;
