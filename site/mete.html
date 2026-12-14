@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3EEE3">
+<meta name="description" content="Probaj streljaštvo u pregledniku: deset metaka, pet vrsta meta i lični rekord. Pravo strelište OlivElephant je u Kruharima kod Sanskog Mosta.">
+<title>Mete · OlivElephant</title>
+<link rel="icon" href="media/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Big+Shoulders+Stencil+Display:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+<script defer src="js/main.js"></script>
+<script defer src="js/pages.js"></script>
+<script defer src="js/range-sim.js"></script>
+
+</head>
+<body data-page="mete">
+<a class="skip" href="#main">Preskoči na sadržaj</a>
+
+<header class="top" id="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html" aria-label="OlivElephant, početna">
+      <span class="brand-mark" aria-hidden="true"></span><span class="brand-name">OlivElephant</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Glavni meni">
+      <a data-nav="streliste" href="streliste.html">Strelište</a><a data-nav="mete" href="mete.html">Mete</a><a data-nav="ture" href="ture.html">4×4 ture</a><a data-nav="klubhaus" href="klubhaus.html">Klubhaus</a><a data-nav="prenociste" href="prenociste.html">Prenoćište</a>
+      <a class="nav-mobile-only" data-nav="kontakt" href="kontakt.html">Kontakt</a>
+    </nav>
+    <a class="btn btn-signal btn-sm top-cta" href="kontakt.html">
+      <svg class="ico ico-ring" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/><path class="wave w1" d="M15 3.5a6 6 0 0 1 5.5 5.5"/><path class="wave w2" d="M15 7a2.6 2.6 0 0 1 2 2"/></svg>
+      <span>Dogovori posjetu</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Meni"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="phero phero-short">
+  <svg class="topo" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="wrap phero-grid">
+    <div class="phero-copy">
+      <p class="crumbs"><a href="index.html">OlivElephant</a><i></i><span>Mete</span></p>
+      <h1><span class="line"><span>Probaj prije</span></span><span class="line"><span>nego <span class="hl">dođeš.</span></span></span></h1>
+      <p class="phero-lead">Strelište u pregledniku: deset metaka, pet vrsta meta i rekord koji se pamti na ovom uređaju. Bez dozvole i bez buke. Pravi zvuk čeka te u Kruharima.</p>
+      <div class="hero-actions"><a class="btn btn-signal" href="#simulacija">Na liniju</a><a class="btn btn-ghost" href="streliste.html">Pravo strelište</a></div>
+      <ul class="pfacts"><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Miš ili dodir</li><li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>Optika s uvećanjem</li><li><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Lični rekord</li></ul>
+    </div>
+    <div class="phero-art">
+      <figure class="frame frame-main"><span class="frame-tag">Čelična meta</span><img src="media/range9.webp" srcset="media/sm/range9.webp 640w, media/range9.webp 825w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Čelična meta na stalku"></figure>
+      <figure class="snap ps-1"><span class="tape"></span><img src="media/range21.webp" alt="Strijelac nišani pištoljem"><figcaption>Fokus</figcaption></figure>
+      <div class="stamp-badge" style="left:-3%;top:36%">10 metaka<small>pa ponovo</small></div>
+    </div>
+  </div>
+</section>
+<section class="sim-sec sim-page" id="simulacija">
+  <div class="wrap">
+    <div class="sim-head">
+      <p class="eyebrow"><span class="dot"></span>Strelište u pregledniku</p>
+      <h2 class="h2">Deset metaka.<br>Pet vrsta meta.</h2>
+      <p class="sim-intro">Nišani mišem, klikni za pucanj. <kbd>Shift</kbd> zadržava dah i smiruje nišan, desni klik ili dugme <b>Optika</b> daje uvećanje. Na telefonu prevuci prstom da nanišaniš, pa pritisni <b>Pali</b>.</p>
+    </div>
+
+    <div class="sim" id="sim">
+      <div class="sim-hud">
+        <div class="mag" aria-label="Meci u okviru"></div>
+        <div class="stat"><span>Bodovi</span><b data-score>0</b></div>
+        <div class="stat"><span>Vrijeme</span><b data-time>0.0</b></div>
+        <div class="stat"><span>Preciznost</span><b data-acc>0%</b></div>
+        <div class="stat stat-best"><span>Rekord</span><b data-best>0</b></div>
+        <div class="hud-btns">
+          <button type="button" class="chip" data-scope aria-pressed="false">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 6v10M6 11h10M16 16l5 5"/></svg>Optika
+          </button>
+          <button type="button" class="chip" data-sound aria-pressed="true">
+            <svg class="ico ico-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sw sw1" d="M16 9a4 4 0 0 1 0 6"/><path class="sw sw2" d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg><span>Zvuk</span>
+          </button>
+          <button type="button" class="chip" data-restart>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg>Ponovi
+          </button>
+        </div>
+      </div>
+
+      <div class="sim-stage" tabindex="0" aria-label="Simulacija strelišta. Strelicama pomjeraš nišan, Enter puca.">
+        <svg class="scene" id="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="gravel" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#E6D6B5"/><circle cx="4" cy="6" r="1.4" fill="#CDB991"/><circle cx="15" cy="14" r="1.1" fill="#D3C09A"/><circle cx="9" cy="18" r=".9" fill="#C8B38A"/></pattern>
+            <clipPath id="paperClip"><circle cx="0" cy="0" r="86"/></clipPath>
+          </defs>
+          <g id="scene-root">
+            <rect width="1200" height="600" fill="#EFE5D0"/>
+            <circle cx="930" cy="120" r="70" fill="#F3B48A" opacity=".55"/>
+            <path d="M0 210 C160 150 300 190 420 160 S 700 120 860 170 S 1100 140 1200 170 V330 H0Z" fill="#A9B08A"/>
+            <path d="M0 240 C120 210 260 236 380 214 S 640 196 780 226 S 1040 200 1200 222 V330 H0Z" fill="#7F8C5B"/>
+            <g fill="#4E5D33" stroke="#191C15" stroke-width="2.5">
+              <path d="M-10 272 c10-40 40-46 52-20 6-34 46-38 54-6 10-30 48-26 50 6 12-28 50-22 48 12 10-24 46-18 44 14 14-26 54-16 46 18 12-30 50-24 48 10 16-24 50-16 46 16 12-30 54-22 50 12 12-24 46-20 44 10 14-32 56-22 50 14 10-22 44-18 44 12 12-30 52-22 48 10 14-28 52-20 48 14 10-24 46-16 42 14 14-30 56-20 50 14 10-24 46-18 42 12 14-30 54-20 50 16 V300 H-10Z"/>
+            </g>
+            <!-- earth berm -->
+            <path d="M0 268 H1200 V338 H0Z" fill="#B98B5E" stroke="#191C15" stroke-width="2.5"/>
+            <path d="M0 290 C200 286 420 294 640 288 S 1000 292 1200 288 M0 312 C240 308 520 316 760 310 S 1060 314 1200 312" stroke="#9C7048" stroke-width="2" fill="none"/>
+            <!-- ground -->
+            <path d="M0 338 H1200 V600 H0Z" fill="url(#gravel)" stroke="#191C15" stroke-width="2.5"/>
+            <path d="M600 338 L120 600 M600 338 L1080 600 M600 338 L420 600 M600 338 L780 600" stroke="#D2BE95" stroke-width="2"/>
+            <g class="dist-marks" font-family="JetBrains Mono, monospace" font-size="11" fill="#7D6A4A"><text x="1150" y="332">50 m</text><text x="1150" y="372">25 m</text><text x="1150" y="436">15 m</text><text x="1150" y="560">10 m</text></g>
+
+            <!-- plate rack (far) -->
+            <g id="rack">
+              <path d="M468 312 V330 M732 312 V330" stroke="#191C15" stroke-width="3"/>
+              <rect x="462" y="304" width="276" height="9" rx="2" fill="#3A3F33" stroke="#191C15" stroke-width="2"/>
+              <g class="plates"></g>
+            </g>
+
+            <!-- moving target rail -->
+            <path d="M150 386 H1050" stroke="#191C15" stroke-width="3"/>
+            <path d="M150 380 v12 M1050 380 v12" stroke="#191C15" stroke-width="3"/>
+            <g id="mover"></g>
+
+            <!-- gong -->
+            <g id="gong-frame" stroke="#191C15" stroke-width="3" fill="none">
+              <path d="M1012 458 V346 H1112 V458"/>
+            </g>
+            <g id="gong"></g>
+
+            <!-- poppers -->
+            <g id="poppers"></g>
+
+            <!-- barrels decor -->
+            <g class="barrel" transform="translate(70 452)"><rect width="62" height="82" rx="6" fill="#3F6B3A" stroke="#191C15" stroke-width="2.5"/><path d="M0 20 H62 M0 62 H62" stroke="#191C15" stroke-width="2"/><ellipse cx="31" cy="0" rx="31" ry="7" fill="#355A31" stroke="#191C15" stroke-width="2.5"/></g>
+            <g class="barrel" transform="translate(1082 474)"><rect width="56" height="74" rx="6" fill="#3F6B3A" stroke="#191C15" stroke-width="2.5"/><path d="M0 18 H56 M0 56 H56" stroke="#191C15" stroke-width="2"/><ellipse cx="28" cy="0" rx="28" ry="6" fill="#355A31" stroke="#191C15" stroke-width="2.5"/></g>
+
+            <!-- big paper target (near) -->
+            <g id="paper-stand" stroke="#191C15" stroke-width="3"><path d="M548 470 V590 M652 470 V590" /><path d="M530 590 h40 M630 590 h40"/></g>
+            <g id="paper"></g>
+
+            <g id="fx"></g>
+          </g>
+        </svg>
+
+        <!-- first-person rifle -->
+        <svg class="fp" id="fp" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g id="tracers"></g>
+          <polygon id="fp-barrel" fill="#2C3027" stroke="#191C15" stroke-width="3" stroke-linejoin="round"/>
+          <polygon id="fp-scope" fill="#3A3F33" stroke="#191C15" stroke-width="3" stroke-linejoin="round"/>
+          <polygon id="fp-stock" fill="#B97A43" stroke="#191C15" stroke-width="3" stroke-linejoin="round"/>
+          <g id="fp-flash" opacity="0"><path fill="#FFD36B" stroke="#EA5B26" stroke-width="3" d="M0 -34 L9 -10 L34 -14 L14 2 L28 26 L2 12 L-14 32 L-10 6 L-34 0 L-10 -8Z"/></g>
+        </svg>
+
+        <div class="lens" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><use href="#scene-root"/></svg>
+          <i class="lens-ret"></i>
+        </div>
+        <div class="xhair" aria-hidden="true">
+          <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="17"/><path d="M30 4v16M30 40v16M4 30h16M40 30h16"/><circle class="c" cx="30" cy="30" r="2"/></svg>
+          <span class="breath"><i></i></span>
+        </div>
+
+        <div class="sim-overlay" data-start>
+          <div class="sim-card">
+            <svg class="aico aico-target big" viewBox="0 0 64 64" aria-hidden="true">
+              <circle class="ring r1" cx="28" cy="36" r="20"/><circle class="ring r2" cx="28" cy="36" r="13"/><circle class="bull" cx="28" cy="36" r="6"/>
+              <g class="dart"><path d="M30 34 L54 10"/><path class="fin" d="M54 10 l-8 1 l7 -8z"/></g>
+            </svg>
+            <h3>Spreman za prvu seriju?</h3>
+            <p>Papirna meta broji krugove, čelik zvoni, pokretna meta nosi duple bodove. Gong je za kraj.</p>
+            <button class="btn btn-signal" type="button" data-go>Napuni okvir</button>
+          </div>
+        </div>
+        <div class="sim-overlay" data-end hidden>
+          <div class="sim-card">
+            <p class="rank" data-rank>Strijelac</p>
+            <div class="result">
+              <div><span>Bodovi</span><b data-r-score>0</b></div>
+              <div><span>Pogodaka</span><b data-r-hits>0/10</b></div>
+              <div><span>Vrijeme</span><b data-r-time>0.0s</b></div>
+            </div>
+            <p class="result-note" data-r-note></p>
+            <div class="card-actions">
+              <button class="btn btn-ghost" type="button" data-again>Još jedna serija</button>
+              <a class="btn btn-signal" href="kontakt.html">Probaj uživo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sim-foot">Ovo je igra. Pravo pucanje je samo na strelištu, uz instruktora.</p>
+    </div>
+  </div>
+</section>
+
+<section class="psec">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <svg class="aico aico-target" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#F3EEE3" stroke="#191C15" stroke-width="3"/><circle cx="32" cy="32" r="15" fill="none" stroke="#191C15" stroke-width="3"/><circle cx="32" cy="32" r="6" fill="#EA5B26" stroke="#191C15" stroke-width="2.5"/></svg>
+      <div>
+        <h2>Dobar rezultat? Probaj na pravoj liniji.</h2>
+        <p>Strelište je otvoreno od srijede do nedjelje, od 10 do 18h, uz stručni nadzor.</p>
+      </div>
+      <div class="cta-btns"><a class="btn btn-signal" href="kontakt.html">Dogovori termin</a><a class="btn btn-ghost" href="streliste.html">O strelištu</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="brand brand-light" href="index.html" aria-label="OlivElephant, početna"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">OlivElephant</span></a>
+    <nav class="foot-links" aria-label="Stranice"><a href="streliste.html">Strelište</a><a href="mete.html">Mete</a><a href="ture.html">4×4 ture</a><a href="klubhaus.html">Klubhaus</a><a href="prenociste.html">Prenoćište</a><a href="kontakt.html">Kontakt</a></nav>
+    <div class="social">
+      <a href="https://www.instagram.com/olivelephant_sanskimost/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61582749247260" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap"><p class="foot-note">Sportsko-rekreativni centar · Kruhari, Sanski Most</p></div>
+</footer>
+
+<dialog class="lightbox" id="lightbox">
+  <img alt="">
+  <button type="button" class="lb-close" aria-label="Zatvori">×</button>
+  <button type="button" class="lb-prev" aria-label="Prethodna">‹</button>
+  <button type="button" class="lb-next" aria-label="Sljedeća">›</button>
+</dialog>
+</body>
+</html>
