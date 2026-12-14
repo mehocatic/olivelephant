@@ -167,32 +167,40 @@
   const days = $$('.hours .day');
   if (days[dayIdx]) days[dayIdx].classList.add('today');
 
-  /* ---- window scene: scroll opens the sashes, then we fly through ---- */
+  /* Begin the motion on approach so the shutters are already moving when the frame pins. */
+  const windowMotion = matchMedia('(prefers-reduced-motion: no-preference)');
   $$('[data-winscene]').forEach(scene => {
-    const label = $('[data-winlabel]', scene);
-    const names = [label ? label.textContent : '', scene.dataset.after || 'Pogled na brda'];
-    let p = 0, cur = 0, raf = 0;
-    const clamp = v => Math.max(0, Math.min(1, v));
-    const ease = v => v * v * (3 - 2 * v);
-    const measure = () => {
-      const r = scene.getBoundingClientRect();
-      const run = r.height - innerHeight * .75;
-      p = clamp((innerHeight * .12 - r.top) / Math.max(1, run));
-    };
-    const tick = () => {
-      cur += (p - cur) * (reduce ? 1 : .12);
-      if (Math.abs(p - cur) < .0005) cur = p;
-      const o = ease(clamp(cur / .45)), z = ease(clamp((cur - .5) / .45));
-      scene.style.setProperty('--o', o.toFixed(4));
-      scene.style.setProperty('--z', z.toFixed(4));
-      scene.classList.toggle('open', o > .5);
-      if (label) { const t = names[z > .5 ? 1 : 0]; if (label.textContent !== t) label.textContent = t; }
-      raf = cur !== p ? requestAnimationFrame(tick) : 0;
-    };
-    const kick = () => { measure(); if (!raf) raf = requestAnimationFrame(tick); };
-    addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', kick);
-    kick();
+    const frame = $('.win-sticky', scene);
+    let raf = 0;
+    function draw() {
+      raf = 0;
+      const stickyTop = parseFloat(getComputedStyle(frame).top);
+      const frameHeight = frame.offsetHeight;
+      const startTop = stickyTop + 32;
+      const travel = Math.max(1, scene.offsetHeight - frameHeight + startTop - stickyTop);
+      const progress = Math.max(0, Math.min(1, (startTop - scene.getBoundingClientRect().top) / travel));
+      const open = Math.min(1, progress / .82);
+      scene.style.setProperty('--open', open * (2 - open));
+      scene.style.setProperty('--reveal', Math.max(0, Math.min(1, (progress - .5) / .45)));
+    }
+    function schedule() {
+      if (!raf) raf = requestAnimationFrame(draw);
+    }
+    function syncMotion() {
+      scene.classList.toggle('is-interactive', windowMotion.matches);
+      if (windowMotion.matches) {
+        addEventListener('scroll', schedule, { passive: true });
+        addEventListener('resize', schedule);
+        schedule();
+      } else {
+        removeEventListener('scroll', schedule);
+        removeEventListener('resize', schedule);
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    }
+    syncMotion();
+    windowMotion.addEventListener('change', syncMotion);
   });
 
   /* ---- gallery strips: drag to scroll + shared lightbox ---- */
