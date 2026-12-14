@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3EEE3">
+<meta name="description" content="OlivElephant u Kruharima kod Sanskog Mosta: sportsko strelište uz stručni nadzor, 4×4 ture, Caffe Mozambik i prenoćište za odmor u prirodi.">
+<title>Na strelište, pa na kafu · OlivElephant</title>
+<link rel="icon" href="media/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Big+Shoulders+Stencil+Display:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+<script defer src="js/main.js"></script>
+<script defer src="js/trajectory.js"></script>
+<script defer src="js/range-sim.js"></script>
+<script defer src="js/drive.js"></script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Preskoči na sadržaj</a>
+
+<!-- ============ HEADER ============ -->
+<header class="top" id="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html" aria-label="OlivElephant, početak">
+      <span class="brand-mark" aria-hidden="true"></span><span class="brand-name">OlivElephant</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Glavni meni">
+      <a data-nav="streliste" href="streliste.html">Strelište</a>
+      <a data-nav="mete" href="mete.html">Mete</a>
+      <a data-nav="ture" href="ture.html">4×4 ture</a>
+      <a data-nav="klubhaus" href="klubhaus.html">Klubhaus</a>
+      <a data-nav="prenociste" href="prenociste.html">Prenoćište</a>
+      <a class="nav-mobile-only" data-nav="kontakt" href="kontakt.html">Kontakt</a>
+    </nav>
+    <a class="btn btn-signal btn-sm top-cta" href="kontakt.html">
+      <svg class="ico ico-ring" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/><path class="wave w1" d="M15 3.5a6 6 0 0 1 5.5 5.5"/><path class="wave w2" d="M15 7a2.6 2.6 0 0 1 2 2"/></svg>
+      <span>Dogovori posjetu</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Meni"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="pocetak">
+  <svg class="topo" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>Kruhari · Sanski Most</p>
+      <h1 class="hero-title">
+        <span class="line"><span>Na strelište,</span></span>
+        <span class="line"><span>pa na <em class="under">kafu.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 60 6, 120 26, 180 14 S 270 8, 296 16"/></svg></em></span></span>
+      </h1>
+      <p class="hero-lead">Sportsko strelište uz stručni nadzor, vožnja buggyjem kroz šumu, kafa u Caffe Mozambiku i tri apartmana za odmor u prirodi. Sve na jednom mjestu u Kruharima kod Sanskog Mosta.</p>
+      <div class="hero-actions">
+        <a class="btn btn-signal" href="#mete">
+          <svg class="ico ico-cross" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5"/><circle class="pip" cx="12" cy="12" r="1.6"/></svg>
+          Isprobaj mete
+        </a>
+        <a class="btn btn-ghost" href="#streliste">Pogledaj centar</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt data-count="4">4</dt><dd>doživljaja na<br>jednom mjestu</dd></div>
+        <div><dt data-count="5">5</dt><dd>dana u sedmici,<br>od 10 do 18h</dd></div>
+        <div><dt data-count="3">3</dt><dd>apartmana<br>za odmor</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-art" data-traj-fire aria-hidden="true">
+      <div class="scope">
+        <div class="scope-pan">
+          <picture style="display:contents"><source media="(max-width:640px)" srcset="media/range18-small.webp"><img src="media/range18.webp" alt="" fetchpriority="high"></picture>
+          <span class="pin" style="left:43%;top:63%"><i></i>Klubhaus</span>
+          <span class="pin" style="left:57%;top:70%"><i></i>Strelište</span>
+        </div>
+        <svg class="reticle" viewBox="0 0 400 400">
+          <circle cx="200" cy="200" r="196" class="r-ring"/>
+          <path class="r-post" d="M0 200h110M290 200h110M200 0v110M200 290v110"/>
+          <path class="r-line" d="M110 200h70M220 200h70M200 110v70M200 220v70"/>
+          <g class="r-dots"><circle cx="140" cy="200" r="3"/><circle cx="160" cy="200" r="3"/><circle cx="240" cy="200" r="3"/><circle cx="260" cy="200" r="3"/><circle cx="200" cy="140" r="3"/><circle cx="200" cy="160" r="3"/><circle cx="200" cy="240" r="3"/><circle cx="200" cy="260" r="3"/></g>
+          <circle cx="200" cy="200" r="4.5" class="r-center"/>
+        </svg>
+        <span class="scope-tag t1">4× UVEĆANJE</span>
+        <span class="scope-tag t2">KRUHARI</span>
+      </div>
+      <figure class="snap snap-coffee" data-depth="18"><span class="tape"></span><img src="media/caffe2.webp" alt=""><figcaption>Kafa poslije</figcaption></figure>
+      <figure class="snap snap-buggy" data-depth="26"><span class="tape"></span><img src="media/quad1.webp" srcset="media/sm/quad1.webp 640w, media/quad1.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt=""><figcaption>Šumski put</figcaption></figure>
+      <figure class="snap snap-stay" data-depth="12"><span class="tape"></span><img src="media/apartman21.webp" srcset="media/sm/apartman21.webp 640w, media/apartman21.webp 825w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt=""><figcaption>Jutro na balkonu</figcaption></figure>
+      <div class="badge" data-depth="34">
+        <svg viewBox="0 0 120 120"><defs><path id="badgeCircle" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+          <text><textPath href="#badgeCircle">SPORT · PRIRODA · KAFA · ODMOR · </textPath></text></svg>
+        <span class="badge-mark"></span>
+      </div>
+      <svg class="bezel" viewBox="0 0 500 500" data-depth="6"><circle cx="250" cy="250" r="236"/><g class="ticks"></g></svg>
+      <svg class="rifle" data-traj-start data-x="624" data-y="97" viewBox="0 0 640 190">
+        <!-- bench -->
+        <path class="bench" d="M0 166h640v24H0z"/>
+        <path class="bench-line" d="M0 166h640"/>
+        <!-- sandbag -->
+        <path class="sandbag" d="M430 150c-8-30 6-46 40-48 30-2 52-2 72 6 18 8 22 28 14 42z"/>
+        <path class="stitch" d="M448 118c30-6 60-6 98 4"/>
+        <!-- rear bag -->
+        <path class="sandbag" d="M40 166c-6-18 4-30 26-30h40c20 0 28 12 22 30z"/>
+        <!-- stock -->
+        <path class="wood" d="M28 100 L170 86 C196 84 220 90 246 98 L262 100 L262 122 L236 124 C214 125 196 132 178 142 L150 152 C134 156 120 150 116 140 L112 130 L36 146 C24 148 16 140 16 128 L18 110 C19 104 22 101 28 100Z"/>
+        <path class="butt" d="M16 108 L28 100 L36 146 L18 140Z"/>
+        <path class="grain" d="M60 118 C 110 110, 160 104, 220 108"/>
+        <!-- fore-end -->
+        <path class="wood" d="M360 100 H500 C512 100 518 106 516 112 L512 118 H372 C364 118 358 112 360 100Z"/>
+        <!-- receiver -->
+        <rect class="steel" x="250" y="88" width="120" height="26" rx="4"/>
+        <!-- barrel -->
+        <rect class="steel" x="366" y="92" width="246" height="10" rx="2"/>
+        <rect class="steel" x="598" y="87" width="22" height="20" rx="3"/>
+        <path class="vent" d="M604 92v10M610 92v10"/>
+        <!-- trigger guard + trigger -->
+        <path class="guard" d="M276 114 C276 134 312 136 320 116"/>
+        <path class="guard" d="M296 114 L292 126"/>
+        <!-- bolt -->
+        <path class="guard" d="M332 98 L344 118"/>
+        <circle class="steel" cx="346" cy="122" r="6"/>
+        <!-- scope mounts -->
+        <rect class="steel" x="288" y="70" width="12" height="20" rx="2"/>
+        <rect class="steel" x="414" y="70" width="12" height="20" rx="2"/>
+        <!-- scope -->
+        <path class="scope-tube" d="M262 58 L292 62 H440 L486 50 V88 L440 78 H292 L262 82Z"/>
+        <rect class="steel" x="350" y="46" width="22" height="16" rx="3"/>
+        <path class="glint" d="M470 58 L478 56 V66"/>
+        <!-- muzzle flash + smoke (shown on first shot) -->
+        <g class="flash" transform="translate(620 97)">
+          <path d="M0 0 L46 -16 L30 0 L52 14 L24 8 L36 30 L8 10 L0 28Z"/>
+        </g>
+        <g class="casing-wrap" transform="translate(318 88)"><rect class="casing" x="-7" y="-3" width="14" height="6" rx="1.5"/></g>
+        <g class="smoke" transform="translate(626 92)">
+          <circle cx="0" cy="0" r="10"/><circle cx="18" cy="-10" r="13"/><circle cx="38" cy="-4" r="9"/>
+        </g>
+      </svg>
+      <span class="muzzle-anchor" data-muzzle></span>
+      <div class="scroll-hint"><span class="mouse"><i></i></span>Skrolaj i opali</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="tk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" class="f"/></svg>Sportsko strelište</span>
+    <span class="tk"><svg viewBox="0 0 24 24"><path d="M3 15l2-5h5l3-4h6l2 9z"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>4×4 ture</span>
+    <span class="tk"><svg viewBox="0 0 24 24"><path d="M5 9h12v4a6 6 0 0 1-12 0z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2"/><path d="M9 3c-1 1.5 1 2 0 4M13 3c-1 1.5 1 2 0 4"/></svg>Caffe Mozambik</span>
+    <span class="tk"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Prenoćište</span>
+    <span class="tk"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>Klub praktičnog streljaštva</span>
+    <span class="tk"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg>Akademija oružja</span>
+  </div>
+</div>
+
+<div class="xing" data-to="R" data-label="01 · Sigurnost" data-bubble="Na strelištu &lt;b&gt;nikad ne pucaš sam&lt;/b&gt;. Instruktor je uz tebe." aria-hidden="true"></div>
+
+<!-- ============ ZAŠTO MI ============ -->
+<section class="features" id="zasto">
+  <div class="wrap feat-grid">
+    <article class="feat reveal">
+      <svg class="aico aico-ear" viewBox="0 0 64 64" aria-hidden="true">
+        <path class="band" d="M14 30 C14 12 50 12 50 30"/>
+        <rect class="cup" x="7" y="28" width="14" height="22" rx="6"/>
+        <rect class="cup" x="43" y="28" width="14" height="22" rx="6"/>
+        <path class="snd s1" d="M30 40 h4"/><path class="snd s2" d="M28 46 h8"/><path class="snd s3" d="M26 52 h12"/>
+      </svg>
+      <h3>Stručni nadzor</h3>
+      <p>Instruktor je uz tebe od prvog do zadnjeg metka. Prije pucanja dobiješ uvod u pravila strelišta.</p>
+    </article>
+    <article class="feat reveal">
+      <svg class="aico aico-target" viewBox="0 0 64 64" aria-hidden="true">
+        <circle class="ring r1" cx="28" cy="36" r="20"/><circle class="ring r2" cx="28" cy="36" r="13"/><circle class="bull" cx="28" cy="36" r="6"/>
+        <g class="dart"><path d="M30 34 L54 10"/><path class="fin" d="M54 10 l-8 1 l7 -8z"/></g>
+      </svg>
+      <h3>Klub i akademija</h3>
+      <p>Klub praktičnog streljaštva vodi treninge, PIRO i turnire. Akademija oružja OlivElephant nudi edukaciju i kurseve.</p>
+    </article>
+    <article class="feat reveal">
+      <svg class="aico aico-day" viewBox="0 0 64 64" aria-hidden="true">
+        <circle class="face" cx="32" cy="34" r="22"/>
+        <path class="tick" d="M32 14v4M32 50v4M12 34h4M48 34h4"/>
+        <path class="hand h-min" d="M32 34 V20"/><path class="hand h-hr" d="M32 34 h9"/>
+        <circle class="hub" cx="32" cy="34" r="2.6"/>
+      </svg>
+      <h3>Cijeli dan na jednom mjestu</h3>
+      <p>Jutro na strelištu, podne u buggyju, popodne uz kamin u Mozambiku. A ako ti se ne ide kući, apartman te čeka u mirnom okruženju.</p>
+    </article>
+  </div>
+</section>
+
+<div class="xing" data-to="L" data-label="02 · Klub" data-bubble="Klub vodi &lt;b&gt;treninge, PIRO i turnire&lt;/b&gt;." aria-hidden="true"></div>
+
+<!-- ============ STRELIŠTE (tamno) ============ -->
+<section class="range dark" id="streliste">
+  <div class="wrap">
+    <div class="range-head">
+      <h2 class="h2 reveal">Prvi metak ispališ<br>uz instruktora.</h2>
+      <div class="range-text reveal">
+        <p>Na strelište možeš doći prvi put ili kao član kluba. Rekreativne i sportske posjete idu uz stručni nadzor, a termin dogovaraš unaprijed telefonom ili porukom.</p>
+        <blockquote>Bez iskustva? Upravo zato postoji instruktor.</blockquote>
+        <a class="more" href="streliste.html">Sve o strelištu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="who reveal" role="tablist" aria-label="Kako dolaziš">
+      <button role="tab" aria-selected="true" aria-controls="who-first" id="tab-first">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Prvi put dolazim
+      </button>
+      <button role="tab" aria-selected="false" aria-controls="who-club" id="tab-club">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/></svg>Zanimaju me programi
+      </button>
+    </div>
+    <div class="who-panels">
+      <div class="who-panel" id="who-first" role="tabpanel" aria-labelledby="tab-first">
+        <ol class="steps">
+          <li><b>01</b><span>Javiš se i dogovoriš termin.</span></li>
+          <li><b>02</b><span>Instruktor objasni pravila i sigurnost.</span></li>
+          <li><b>03</b><span>Pucaš na mete uz nadzor, svojim tempom.</span></li>
+          <li><b>04</b><span>Na kraju zajedno pogledate rezultat na meti.</span></li>
+        </ol>
+      </div>
+      <div class="who-panel" id="who-club" role="tabpanel" aria-labelledby="tab-club" hidden>
+        <div class="programs">
+          <div><h4>Klub praktičnog streljaštva</h4><p>Redovni treninzi, PIRO i turniri za one koji žele napredovati.</p></div>
+          <div><h4>Akademija oružja OlivElephant</h4><p>Obrazovni programi i kursevi. Javi se za raspored i uslove upisa.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="range-photos">
+      <figure class="ph ph-a reveal"><img src="media/range21.webp" alt="Strijelac s pištoljem na strelištu" loading="lazy"><figcaption>Stanica 01</figcaption></figure>
+      <figure class="ph ph-b reveal"><img src="media/range19.webp" srcset="media/sm/range19.webp 640w, media/range19.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Grupa posjetilaca na strelištu" loading="lazy"><figcaption>Grupna posjeta</figcaption></figure>
+      <figure class="ph ph-c reveal"><img src="media/range12.webp" srcset="media/sm/range12.webp 640w, media/range12.webp 825w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Papirna meta s pogocima" loading="lazy"><figcaption>Rezultat</figcaption></figure>
+      <figure class="ph ph-d reveal"><img src="media/range7.webp" srcset="media/sm/range7.webp 640w, media/range7.webp 825w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Čelične mete na strelištu" loading="lazy"><figcaption>Čelične mete</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="xing" data-to="R" data-label="03 · Probaj" data-bubble="Ovdje pucaš &lt;b&gt;bez dozvole i bez buke&lt;/b&gt;. Nišani dolje." aria-hidden="true"></div>
+
+<!-- ============ SIMULACIJA ============ -->
+<section class="sim-sec" id="mete">
+  <div class="wrap">
+    <div class="sim-head">
+      <p class="eyebrow"><span class="dot"></span>Strelište u pregledniku</p>
+      <h2 class="h2">Deset metaka.<br>Pet vrsta meta.</h2>
+      <p class="sim-intro">Nišani mišem, klikni za pucanj. <kbd>Shift</kbd> zadržava dah i smiruje nišan, desni klik ili dugme <b>Optika</b> daje uvećanje. Na telefonu prevuci prstom da nanišaniš, pa pritisni <b>Pali</b>.</p>
+    </div>
+
+    <div class="sim" id="sim">
+      <div class="sim-hud">
+        <div class="mag" aria-label="Meci u okviru"></div>
+        <div class="stat"><span>Bodovi</span><b data-score>0</b></div>
+        <div class="stat"><span>Vrijeme</span><b data-time>0.0</b></div>
+        <div class="stat"><span>Preciznost</span><b data-acc>0%</b></div>
+        <div class="stat stat-best"><span>Rekord</span><b data-best>0</b></div>
+        <div class="hud-btns">
+          <button type="button" class="chip" data-scope aria-pressed="false">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 6v10M6 11h10M16 16l5 5"/></svg>Optika
+          </button>
+          <button type="button" class="chip" data-sound aria-pressed="true">
+            <svg class="ico ico-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sw sw1" d="M16 9a4 4 0 0 1 0 6"/><path class="sw sw2" d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg><span>Zvuk</span>
+          </button>
+          <button type="button" class="chip" data-restart>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg>Ponovi
+          </button>
+        </div>
+      </div>
+
+      <div class="sim-stage" tabindex="0" aria-label="Simulacija strelišta. Strelicama pomjeraš nišan, Enter puca.">
+        <svg class="scene" id="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="gravel" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#E6D6B5"/><circle cx="4" cy="6" r="1.4" fill="#CDB991"/><circle cx="15" cy="14" r="1.1" fill="#D3C09A"/><circle cx="9" cy="18" r=".9" fill="#C8B38A"/></pattern>
+            <clipPath id="paperClip"><circle cx="0" cy="0" r="86"/></clipPath>
+          </defs>
+          <g id="scene-root">
+            <rect width="1200" height="600" fill="#EFE5D0"/>
+            <circle cx="930" cy="120" r="70" fill="#F3B48A" opacity=".55"/>
+            <path d="M0 210 C160 150 300 190 420 160 S 700 120 860 170 S 1100 140 1200 170 V330 H0Z" fill="#A9B08A"/>
+            <path d="M0 240 C120 210 260 236 380 214 S 640 196 780 226 S 1040 200 1200 222 V330 H0Z" fill="#7F8C5B"/>
+            <g fill="#4E5D33" stroke="#191C15" stroke-width="2.5">
+              <path d="M-10 272 c10-40 40-46 52-20 6-34 46-38 54-6 10-30 48-26 50 6 12-28 50-22 48 12 10-24 46-18 44 14 14-26 54-16 46 18 12-30 50-24 48 10 16-24 50-16 46 16 12-30 54-22 50 12 12-24 46-20 44 10 14-32 56-22 50 14 10-22 44-18 44 12 12-30 52-22 48 10 14-28 52-20 48 14 10-24 46-16 42 14 14-30 56-20 50 14 10-24 46-18 42 12 14-30 54-20 50 16 V300 H-10Z"/>
+            </g>
+            <!-- earth berm -->
+            <path d="M0 268 H1200 V338 H0Z" fill="#B98B5E" stroke="#191C15" stroke-width="2.5"/>
+            <path d="M0 290 C200 286 420 294 640 288 S 1000 292 1200 288 M0 312 C240 308 520 316 760 310 S 1060 314 1200 312" stroke="#9C7048" stroke-width="2" fill="none"/>
+            <!-- ground -->
+            <path d="M0 338 H1200 V600 H0Z" fill="url(#gravel)" stroke="#191C15" stroke-width="2.5"/>
+            <path d="M600 338 L120 600 M600 338 L1080 600 M600 338 L420 600 M600 338 L780 600" stroke="#D2BE95" stroke-width="2"/>
+            <g class="dist-marks" font-family="JetBrains Mono, monospace" font-size="11" fill="#7D6A4A"><text x="1150" y="332">50 m</text><text x="1150" y="372">25 m</text><text x="1150" y="436">15 m</text><text x="1150" y="560">10 m</text></g>
+
+            <!-- plate rack (far) -->
+            <g id="rack">
+              <path d="M468 312 V330 M732 312 V330" stroke="#191C15" stroke-width="3"/>
+              <rect x="462" y="304" width="276" height="9" rx="2" fill="#3A3F33" stroke="#191C15" stroke-width="2"/>
+              <g class="plates"></g>
+            </g>
+
+            <!-- moving target rail -->
+            <path d="M150 386 H1050" stroke="#191C15" stroke-width="3"/>
+            <path d="M150 380 v12 M1050 380 v12" stroke="#191C15" stroke-width="3"/>
+            <g id="mover"></g>
+
+            <!-- gong -->
+            <g id="gong-frame" stroke="#191C15" stroke-width="3" fill="none">
+              <path d="M1012 458 V346 H1112 V458"/>
+            </g>
+            <g id="gong"></g>
+
+            <!-- poppers -->
+            <g id="poppers"></g>
+
+            <!-- barrels decor -->
+            <g class="barrel" transform="translate(70 452)"><rect width="62" height="82" rx="6" fill="#3F6B3A" stroke="#191C15" stroke-width="2.5"/><path d="M0 20 H62 M0 62 H62" stroke="#191C15" stroke-width="2"/><ellipse cx="31" cy="0" rx="31" ry="7" fill="#355A31" stroke="#191C15" stroke-width="2.5"/></g>
+            <g class="barrel" transform="translate(1082 474)"><rect width="56" height="74" rx="6" fill="#3F6B3A" stroke="#191C15" stroke-width="2.5"/><path d="M0 18 H56 M0 56 H56" stroke="#191C15" stroke-width="2"/><ellipse cx="28" cy="0" rx="28" ry="6" fill="#355A31" stroke="#191C15" stroke-width="2.5"/></g>
+
+            <!-- big paper target (near) -->
+            <g id="paper-stand" stroke="#191C15" stroke-width="3"><path d="M548 470 V590 M652 470 V590" /><path d="M530 590 h40 M630 590 h40"/></g>
+            <g id="paper"></g>
+
+            <g id="fx"></g>
+          </g>
+        </svg>
+
+        <!-- first-person rifle -->
+        <svg class="fp" id="fp" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g id="tracers"></g>
+          <polygon id="fp-barrel" fill="#2C3027" stroke="#191C15" stroke-width="3" stroke-linejoin="round"/>
+          <polygon id="fp-scope" fill="#3A3F33" stroke="#191C15" stroke-width="3" stroke-linejoin="round"/>
+          <polygon id="fp-stock" fill="#B97A43" stroke="#191C15" stroke-width="3" stroke-linejoin="round"/>
+          <g id="fp-flash" opacity="0"><path fill="#FFD36B" stroke="#EA5B26" stroke-width="3" d="M0 -34 L9 -10 L34 -14 L14 2 L28 26 L2 12 L-14 32 L-10 6 L-34 0 L-10 -8Z"/></g>
+        </svg>
+
+        <div class="lens" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><use href="#scene-root"/></svg>
+          <i class="lens-ret"></i>
+        </div>
+        <div class="xhair" aria-hidden="true">
+          <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="17"/><path d="M30 4v16M30 40v16M4 30h16M40 30h16"/><circle class="c" cx="30" cy="30" r="2"/></svg>
+          <span class="breath"><i></i></span>
+        </div>
+
+        <div class="sim-overlay" data-start>
+          <div class="sim-card">
+            <svg class="aico aico-target big" viewBox="0 0 64 64" aria-hidden="true">
+              <circle class="ring r1" cx="28" cy="36" r="20"/><circle class="ring r2" cx="28" cy="36" r="13"/><circle class="bull" cx="28" cy="36" r="6"/>
+              <g class="dart"><path d="M30 34 L54 10"/><path class="fin" d="M54 10 l-8 1 l7 -8z"/></g>
+            </svg>
+            <h3>Spreman za prvu seriju?</h3>
+            <p>Papirna meta broji krugove, čelik zvoni, pokretna meta nosi duple bodove. Gong je za kraj.</p>
+            <button class="btn btn-signal" type="button" data-go>Napuni okvir</button>
+          </div>
+        </div>
+        <div class="sim-overlay" data-end hidden>
+          <div class="sim-card">
+            <p class="rank" data-rank>Strijelac</p>
+            <div class="result">
+              <div><span>Bodovi</span><b data-r-score>0</b></div>
+              <div><span>Pogodaka</span><b data-r-hits>0/10</b></div>
+              <div><span>Vrijeme</span><b data-r-time>0.0s</b></div>
+            </div>
+            <p class="result-note" data-r-note></p>
+            <div class="card-actions">
+              <button class="btn btn-ghost" type="button" data-again>Još jedna serija</button>
+              <a class="btn btn-signal" href="#kontakt">Probaj uživo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sim-foot">Ovo je igra. Pravo pucanje je samo na strelištu, uz instruktora.</p>
+    </div>
+  </div>
+</section>
+
+<div class="xing" data-to="L" data-label="04 · Ture" data-bubble="&lt;b&gt;Quad, buggy ili G-Class&lt;/b&gt;. Vođena ili samostalna tura." aria-hidden="true"></div>
+
+<!-- ============ 4x4 ============ -->
+<section class="tours" id="ture">
+  <div class="wrap">
+    <div class="tours-head">
+      <h2 class="h2 reveal">Gdje asfalt završi,<br>biraš vozilo.</h2>
+      <p class="reveal">Šumski putevi oko centra, makadam i čistine. Vozilo i rutu biraš prema iskustvu, a turu dogovaraš s centrom.</p>
+      <a class="more reveal" href="ture.html">Sve o turama <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="garage">
+      <div class="garage-pick" role="tablist" aria-label="Vozilo">
+        <button role="tab" aria-selected="false" data-veh="quad">
+          <svg class="vico" viewBox="0 0 80 48" aria-hidden="true"><path class="sh" d="M6 46 H74"/><path class="bd" d="M6 28 L12 20 H28 L32 24 H46 L52 18 H66 L74 26 L72 30 H6Z"/><path class="dk" d="M26 18 H44 L41 23 H29Z"/><path class="ln" d="M52 18 L57 8 M53 8 H63"/><path class="ln" d="M8 30 C8 22 28 22 28 30 M52 30 C52 22 72 22 72 30"/><circle class="lt" cx="71" cy="24" r="2"/><g transform="translate(18 36)"><g class="wh"><circle class="tire" r="10"/><circle class="rim" r="4.5"/><path class="spk" d="M0 -4.5V4.5M-4.5 0H4.5"/></g></g><g transform="translate(62 36)"><g class="wh"><circle class="tire" r="10"/><circle class="rim" r="4.5"/><path class="spk" d="M0 -4.5V4.5M-4.5 0H4.5"/></g></g></svg>
+          Quad
+        </button>
+        <button role="tab" aria-selected="true" data-veh="buggy">
+          <svg class="vico" viewBox="0 0 80 48" aria-hidden="true"><path class="sh" d="M4 46 H76"/><path class="ln cage" d="M20 26 L27 6 H52 L60 22 M33 6 L30 24 M46 6 L48 22"/><path class="bd" d="M4 32 L9 24 H64 L74 29 L72 34 H4Z"/><path class="dk" d="M30 24 V18 H40 V24Z"/><circle class="lt" cx="71" cy="29" r="2"/><g transform="translate(17 36)"><g class="wh"><circle class="tire" r="11"/><circle class="rim" r="5.0"/><path class="spk" d="M0 -5.0V5.0M-5.0 0H5.0"/></g></g><g transform="translate(61 36)"><g class="wh"><circle class="tire" r="11"/><circle class="rim" r="5.0"/><path class="spk" d="M0 -5.0V5.0M-5.0 0H5.0"/></g></g></svg>
+          Buggy
+        </button>
+        <button role="tab" aria-selected="false" data-veh="gclass">
+          <svg class="vico" viewBox="0 0 80 48" aria-hidden="true"><path class="sh" d="M2 46 H78"/><rect class="dk" x="1" y="12" width="6" height="16" rx="2"/><path class="bd" d="M6 34 V14 L10 12 L14 3 H56 L58 12 H70 Q75 12 75 17 V34Z"/><path class="gl" d="M17 6 H33 V12 H15Z M37 6 H54 L55 12 H37Z"/><path class="ln" d="M6 22 H75"/><circle class="lt" cx="72" cy="18" r="2"/><g transform="translate(19 36)"><g class="wh"><circle class="tire" r="9"/><circle class="rim" r="4.0"/><path class="spk" d="M0 -4.0V4.0M-4.0 0H4.0"/></g></g><g transform="translate(60 36)"><g class="wh"><circle class="tire" r="9"/><circle class="rim" r="4.0"/><path class="spk" d="M0 -4.0V4.0M-4.0 0H4.0"/></g></g></svg>
+          G-Class
+        </button>
+      </div>
+
+      <div class="garage-show">
+        <div class="veh-photo">
+          <img data-veh-img src="media/quad1.webp" alt="Buggy na livadi">
+          <svg class="gclass-art" viewBox="0 0 400 220" aria-hidden="true" hidden>
+            <rect x="0" y="0" width="400" height="220" fill="#E9E1D0"/>
+            <circle cx="300" cy="80" r="46" fill="#EA5B26"/>
+            <path d="M0 176 C80 150 160 170 240 156 S 360 150 400 160 V220 H0Z" fill="#B7BE97" stroke="#191C15" stroke-width="3"/>
+            <g class="g-body">
+              <path d="M70 150 V108 L86 104 L98 60 H262 L270 104 H318 C328 104 334 110 334 120 V150Z" fill="#4E5D33" stroke="#191C15" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M108 66 H170 V102 H100Z M180 66 H254 L260 102 H180Z" fill="#CFE1E6" stroke="#191C15" stroke-width="3"/>
+              <rect x="60" y="120" width="20" height="12" fill="#191C15"/>
+              <rect x="318" y="112" width="18" height="8" fill="#FFD36B" stroke="#191C15" stroke-width="2"/>
+              <rect x="270" y="56" width="20" height="42" rx="3" fill="#3A3F33" stroke="#191C15" stroke-width="3"/>
+            </g>
+            <g class="g-wheel" transform="translate(120 156)"><circle r="26" fill="#191C15"/><circle r="11" fill="#9AA08C"/><path d="M0 -11 V11 M-11 0 H11" stroke="#191C15" stroke-width="3"/></g>
+            <g class="g-wheel" transform="translate(282 156)"><circle r="26" fill="#191C15"/><circle r="11" fill="#9AA08C"/><path d="M0 -11 V11 M-11 0 H11" stroke="#191C15" stroke-width="3"/></g>
+          </svg>
+          <span class="veh-badge" data-veh-badge>02 / Buggy</span>
+        </div>
+        <div class="veh-info">
+          <h3 data-veh-name>Buggy</h3>
+          <p data-veh-text>Krov iznad glave i mjesto za suvozača. Dobar izbor za prvu vožnju po šumskom putu.</p>
+          <div class="mode" role="radiogroup" aria-label="Način vožnje">
+            <button role="radio" aria-checked="true" data-mode="Vođena">Vođena tura</button>
+            <button role="radio" aria-checked="false" data-mode="Samostalna">Samostalna tura</button>
+          </div>
+          <p class="mode-text" data-mode-text>Vodič vozi ispred i bira rutu prema tvom iskustvu.</p>
+          <a class="btn btn-signal" data-tour-cta href="#">
+            <svg class="ico ico-mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path class="flap" d="M3 7l9 6 9-6"/></svg>
+            Pitaj za turu
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="drive" data-drive data-veh="buggy">
+      <svg class="drive-svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <span class="drive-tag" data-drive-name>Buggy · šumski put</span>
+      <button type="button" class="drive-gas" data-gas>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path class="needle" d="M12 18l5-6"/></svg>
+        Drži za gas
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="xing" data-to="R" data-label="05 · Mozambik" data-bubble="Kolači su &lt;b&gt;domaći&lt;/b&gt;, sokovi &lt;b&gt;prirodni&lt;/b&gt;." aria-hidden="true"></div>
+
+<!-- ============ KLUBHAUS ============ -->
+<section class="club" id="klubhaus">
+  <div class="wrap club-grid">
+    <div class="club-media reveal">
+      <figure class="arch"><img src="media/caffe13.webp" srcset="media/sm/caffe13.webp 640w, media/caffe13.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Kamin u Caffe Mozambiku" loading="lazy"></figure>
+      <figure class="pola pola-1"><img src="media/caffe2.webp" alt="Kafa i kolač na terasi" loading="lazy"><figcaption>Terasa</figcaption></figure>
+      <figure class="pola pola-2"><img src="media/caffe6.webp" alt="Domaći mafini pod staklenim zvonom" loading="lazy"><figcaption>Pod staklom</figcaption></figure>
+    </div>
+    <div class="club-copy">
+      <div class="club-title reveal">
+        <svg class="aico aico-cup" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="steam st1" d="M24 22 c-4 -5 4 -8 0 -14"/><path class="steam st2" d="M32 22 c-4 -5 4 -8 0 -14"/><path class="steam st3" d="M40 22 c-4 -5 4 -8 0 -14"/>
+          <path class="mug" d="M14 28 H50 V40 C50 50 42 56 32 56 C22 56 14 50 14 40Z"/>
+          <path class="handle" d="M50 32 H54 C59 32 60 42 54 44 H49"/>
+          <path class="plate" d="M8 58 H56"/>
+        </svg>
+        <h2 class="h2">Poslije zadnjeg metka, kafa.</h2>
+      </div>
+      <p class="reveal">Caffe Mozambik je u drvenoj klupskoj kući pored strelišta. Zimi se sjedi uz kamin, ljeti na terasi s pogledom na zelenilo. Mjesto gdje se okupljaju i strijelci i oni koji su došli samo na kolač.</p>
+      <div class="board reveal">
+        <p class="board-title">Danas na pultu</p>
+        <ul>
+          <li><span>Kafa</span><i></i><em>topla</em></li>
+          <li><span>Domaći kolači</span><i></i><em>pod staklom</em></li>
+          <li><span>Prirodni sokovi</span><i></i><em>hladni</em></li>
+          <li><span>Lokalni proizvodi</span><i></i><em>za ponijeti</em></li>
+        </ul>
+      </div>
+      <a class="more reveal" href="klubhaus.html">Više o Mozambiku <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<div class="xing" data-to="L" data-label="06 · Noćenje" data-bubble="&lt;b&gt;3 apartmana&lt;/b&gt;, parking i besplatan WiFi." aria-hidden="true"></div>
+
+<!-- ============ PRENOĆIŠTE ============ -->
+<section class="stay" id="prenociste">
+  <div class="wrap">
+    <div class="stay-head">
+      <h2 class="h2 reveal">Ostani do jutra.</h2>
+      <p class="reveal">Tri apartmana za odmor u prirodi. Jutro započni na balkonu s pogledom na brda, uz mir i zelenilo.</p>
+      <a class="more reveal" href="prenociste.html">Pogledaj apartmane <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="win-scene" data-winscene data-after="Pogled na brda">
+      <div class="win-sticky">
+        <img class="win-view" src="media/apartman19.webp" alt="Pogled s balkona apartmana na zelena brda" loading="lazy">
+        <div class="win-room">
+         <div class="win-unit">
+          <div class="win-hole">
+            <div class="win-sash l"><i class="glass"></i><i class="knob"></i></div>
+            <div class="win-sash r"><i class="glass"></i><i class="knob"></i></div>
+          </div>
+          <span class="win-beam"></span>
+          <span class="win-pic"><img src="media/apartman23.webp" alt="" loading="lazy"></span>
+          <span class="win-lamp"><i></i></span>
+          <span class="win-rod"></span>
+          <span class="win-curtain l"><i></i></span><span class="win-curtain r"><i></i></span>
+          <div class="win-sill">
+            <svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><path class="st" d="M26 20 c-4 -5 4 -8 0 -14"/><path class="st" d="M36 20 c-4 -5 4 -8 0 -14"/><path d="M14 26 H48 V38 C48 48 40 54 31 54 C22 54 14 48 14 38Z" fill="#F7F2E6" stroke="#191C15" stroke-width="3"/><path d="M48 30 H52 C58 30 58 42 51 42 H47" fill="none" stroke="#191C15" stroke-width="3"/><path d="M8 58 H54" stroke="#191C15" stroke-width="3" stroke-linecap="round"/><path d="M18 34 H44" stroke="#EA5B26" stroke-width="3"/></svg>
+            <svg class="pot" viewBox="0 0 60 70" aria-hidden="true"><g class="leaves"><path d="M30 40 C30 24 20 12 8 10 C12 22 18 32 30 40Z" fill="#5E8A3A" stroke="#191C15" stroke-width="2"/><path d="M30 40 C30 22 40 8 54 6 C50 20 42 32 30 40Z" fill="#4E5D33" stroke="#191C15" stroke-width="2"/><path d="M30 42 C26 30 28 18 32 4 C38 18 36 32 30 42Z" fill="#6F9A45" stroke="#191C15" stroke-width="2"/></g><path d="M12 40 H48 L43 66 H17Z" fill="#C9673C" stroke="#191C15" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 40 H50 V46 H10Z" fill="#B85A30" stroke="#191C15" stroke-width="2.5"/></svg>
+          </div>
+         </div>
+        </div>
+        <span class="win-label" data-winlabel>Pogled iz sobe</span>
+        <span class="win-hint">Skrolaj i otvori prozor</span>
+      </div>
+    </div>
+
+    <div class="stay-facts">
+      <div class="fact reveal">
+        <svg class="aico aico-house" viewBox="0 0 64 64" aria-hidden="true"><path class="roof" d="M8 30 L32 10 L56 30"/><path class="walls" d="M14 26 V54 H50 V26"/><rect class="win w1" x="20" y="32" width="9" height="9"/><rect class="win w2" x="35" y="32" width="9" height="9"/><rect class="win w3" x="27" y="44" width="10" height="10"/></svg>
+        <b>3 apartmana</b><span>za odmor u prirodi</span>
+      </div>
+      <div class="fact reveal">
+        <svg class="aico aico-wifi" viewBox="0 0 64 64" aria-hidden="true"><path class="wv a1" d="M10 26 C22 14 42 14 54 26"/><path class="wv a2" d="M18 34 C26 26 38 26 46 34"/><path class="wv a3" d="M26 42 C29 39 35 39 38 42"/><circle class="wd" cx="32" cy="50" r="3.4"/></svg>
+        <b>Besplatan WiFi</b><span>u svim apartmanima</span>
+      </div>
+      <div class="fact reveal">
+        <svg class="aico aico-park" viewBox="0 0 64 64" aria-hidden="true"><rect class="sign" x="14" y="8" width="36" height="36" rx="7"/><path class="p" d="M27 36 V16 H34 C40 16 40 28 34 28 H27"/><path class="pole" d="M32 44 V58"/></svg>
+        <b>Parking</b><span>za goste</span>
+      </div>
+      <div class="fact reveal">
+        <svg class="aico aico-moon" viewBox="0 0 64 64" aria-hidden="true"><path class="moon" d="M40 10 A22 22 0 1 0 54 42 A17 17 0 1 1 40 10Z"/><path class="star s1" d="M14 14 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z"/><path class="star s2" d="M50 52 l1.4 3 3 1.4 -3 1.4 -1.4 3 -1.4 -3 -3 -1.4 3 -1.4z"/></svg>
+        <b>Mir</b><span>bez gradske buke</span>
+      </div>
+    </div>
+
+    <div class="strip" data-strip>
+      <button class="strip-item" data-full="media/apartman3.webp"><img src="media/apartman3.webp" srcset="media/sm/apartman3.webp 640w, media/apartman3.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Kuća s apartmanima u voćnjaku" loading="lazy"></button>
+      <button class="strip-item tall" data-full="media/apartman21.webp"><img src="media/apartman21.webp" srcset="media/sm/apartman21.webp 640w, media/apartman21.webp 825w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Balkon sa stolom i dvije stolice" loading="lazy"></button>
+      <button class="strip-item tall" data-full="media/apartman16.webp"><img src="media/apartman16.webp" srcset="media/sm/apartman16.webp 640w, media/apartman16.webp 825w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Spavaća soba" loading="lazy"></button>
+      <button class="strip-item" data-full="media/apartman1.webp"><img src="media/apartman1.webp" srcset="media/sm/apartman1.webp 640w, media/apartman1.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Kuća i vinova loza" loading="lazy"></button>
+      <button class="strip-item tall" data-full="media/apartman29.webp"><img src="media/apartman29.webp" alt="Dnevni boravak s kožnom garniturom" loading="lazy"></button>
+      <button class="strip-item tall" data-full="media/apartman14.webp"><img src="media/apartman14.webp" alt="Peć na drva u apartmanu" loading="lazy"></button>
+      <button class="strip-item tall" data-full="media/apartman8.webp"><img src="media/apartman8.webp" srcset="media/sm/apartman8.webp 640w, media/apartman8.webp 825w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Terasa pod lozom" loading="lazy"></button>
+      <button class="strip-item tall" data-full="media/apartman15.webp"><img src="media/apartman15.webp" alt="Kuhinja u apartmanu" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<div class="xing xing-last" data-to="R" data-label="07 · Radno vrijeme" data-bubble="&lt;b&gt;Srijeda do nedjelje&lt;/b&gt;, od 10 do 18h." aria-hidden="true"></div>
+
+<!-- ============ KONTAKT / POGODAK ============ -->
+<section class="contact" id="kontakt">
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <h2 class="h2 reveal">Pogodak.<br>Vidimo se u Kruharima.</h2>
+      <ul class="cinfo">
+        <li class="reveal">
+          <svg class="aico aico-phone" viewBox="0 0 64 64" aria-hidden="true"><path class="body" d="M14 10h12l5 13-7 4a28 28 0 0 0 13 13l4-7 13 5v12a4 4 0 0 1-4 4C28 54 10 36 10 14a4 4 0 0 1 4-4Z"/><path class="wv a1" d="M40 10a16 16 0 0 1 14 14"/><path class="wv a2" d="M40 18a8 8 0 0 1 6 6"/></svg>
+          <div><span>Telefon</span><a href="tel:+38761759795">+387 61 759 795</a></div>
+        </li>
+        <li class="reveal">
+          <svg class="aico aico-mail2" viewBox="0 0 64 64" aria-hidden="true"><rect class="env" x="8" y="16" width="48" height="34" rx="4"/><path class="flap" d="M8 20 L32 36 L56 20"/><path class="letter" d="M18 14 V6 H46 V14"/></svg>
+          <div><span>E-mail</span><a href="mailto:kontakt@olivelephant.com">kontakt@olivelephant.com</a></div>
+        </li>
+        <li class="reveal">
+          <svg class="aico aico-pin" viewBox="0 0 64 64" aria-hidden="true"><ellipse class="shadow" cx="32" cy="56" rx="10" ry="3"/><g class="drop"><path class="body" d="M32 50 C32 50 14 34 14 22 A18 18 0 0 1 50 22 C50 34 32 50 32 50Z"/><circle class="hole" cx="32" cy="22" r="6"/></g></svg>
+          <div><span>Lokacija</span><a href="https://www.google.com/maps/search/?api=1&query=Kruhari%20Sanski%20Most" target="_blank" rel="noopener">Kruhari, Sanski Most</a></div>
+        </li>
+      </ul>
+      <div class="hours reveal">
+        <div class="day off"><b>Pon</b><span>zatvoreno</span></div>
+        <div class="day off"><b>Uto</b><span>zatvoreno</span></div>
+        <div class="day"><b>Sri</b><span>10–18</span></div>
+        <div class="day"><b>Čet</b><span>10–18</span></div>
+        <div class="day"><b>Pet</b><span>10–18</span></div>
+        <div class="day"><b>Sub</b><span>10–18</span></div>
+        <div class="day"><b>Ned</b><span>10–18</span></div>
+      </div>
+      <div class="ask reveal">
+        <p>Pitaj za:</p>
+        <div class="ask-chips">
+          <a class="chip" data-ask="Strelište">Strelište</a>
+          <a class="chip" data-ask="4×4 tura">4×4 turu</a>
+          <a class="chip" data-ask="Klubhaus">Klubhaus</a>
+          <a class="chip" data-ask="Prenoćište">Prenoćište</a>
+          <a class="chip" data-ask="Turnir">Sljedeći turnir</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="final" data-traj-hit>
+      <svg class="final-target" id="finalTarget" data-traj-end data-x="200" data-y="200" viewBox="0 0 400 400" aria-hidden="true">
+        <g class="ft-shake">
+          <rect x="60" y="40" width="280" height="330" rx="10" fill="#E9E1D0" stroke="#191C15" stroke-width="4"/>
+          <circle cx="200" cy="200" r="120" fill="#F3EEE3" stroke="#191C15" stroke-width="4"/>
+          <circle cx="200" cy="200" r="96" fill="none" stroke="#191C15" stroke-width="3"/>
+          <circle cx="200" cy="200" r="72" fill="#191C15"/>
+          <circle cx="200" cy="200" r="50" fill="none" stroke="#F3EEE3" stroke-width="3"/>
+          <circle cx="200" cy="200" r="28" fill="#EA5B26" stroke="#F3EEE3" stroke-width="3"/>
+          <path d="M200 70 V90 M200 310 V330 M70 200 H90 M310 200 H330" stroke="#191C15" stroke-width="3"/>
+          <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#191C15"><text x="76" y="64">OE · 10 m</text><text x="262" y="358">№ 001</text></g>
+          <g class="ft-hole"><circle cx="200" cy="200" r="11" fill="#191C15"/><circle cx="200" cy="200" r="15" fill="none" stroke="#F3EEE3" stroke-width="3" stroke-dasharray="4 5"/></g>
+        </g>
+        <g class="ft-rings"><circle cx="200" cy="200" r="30"/><circle cx="200" cy="200" r="30"/></g>
+      </svg>
+      <div class="stamp" aria-hidden="true">10 · Centar</div>
+      <span class="target-anchor" data-target></span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="events reveal">
+      <svg class="aico aico-cal" viewBox="0 0 64 64" aria-hidden="true"><rect class="pad" x="8" y="12" width="48" height="44" rx="6"/><path class="top" d="M8 24 H56"/><path class="ring" d="M20 6 V16 M44 6 V16"/><circle class="mark" cx="40" cy="40" r="7"/></svg>
+      <div>
+        <h3>Turniri i okupljanja</h3>
+        <p>Nove termine objavljujemo ovdje i na Instagramu. Želiš li da ti javimo prvi?</p>
+      </div>
+      <a class="btn btn-ghost" data-ask="Obavijest o sljedećem turniru" href="#">Javi mi</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="brand brand-light" href="#" aria-label="OlivElephant, na vrh"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">OlivElephant</span></a>
+    <nav class="foot-links" aria-label="Stranice"><a href="streliste.html">Strelište</a><a data-nav="mete" href="mete.html">Mete</a><a href="ture.html">4×4 ture</a><a href="klubhaus.html">Klubhaus</a><a href="prenociste.html">Prenoćište</a><a href="kontakt.html">Kontakt</a></nav>
+    <div class="social">
+      <a href="https://www.instagram.com/olivelephant_sanskimost/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61582749247260" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap"><p class="foot-note">Sportsko-rekreativni centar · Kruhari, Sanski Most</p></div>
+</footer>
+
+<!-- trajectory layer (bullet + line + bubbles) -->
+<div class="traj" id="traj" aria-hidden="true">
+  <svg class="traj-svg">
+    <defs>
+      <linearGradient id="copper" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F2B675"/><stop offset=".45" stop-color="#C9783A"/><stop offset="1" stop-color="#8A4A1F"/>
+      </linearGradient>
+      <clipPath id="bulletClip"><path d="M-26 -9 L6 -9 C18 -9 28 -4 32 0 C28 4 18 9 6 9 L-26 9Z"/></clipPath>
+    </defs>
+    <path class="traj-ghost"/>
+    <path class="traj-line"/>
+    <g class="bullet">
+      <g class="b-wind">
+        <path class="wl l1" d="M-34 -5 H-150"/><path class="wl l2" d="M-34 0 H-190"/><path class="wl l3" d="M-34 5 H-140"/>
+        <path class="wl l4" d="M-40 -11 H-110"/><path class="wl l5" d="M-40 11 H-118"/>
+      </g>
+      <g class="b-shock"><path d="M40 -16 C48 -8 48 8 40 16"/><path d="M50 -22 C60 -10 60 10 50 22"/></g>
+      <g class="b-body">
+        <path d="M-26 -9 L6 -9 C18 -9 28 -4 32 0 C28 4 18 9 6 9 L-26 9Z" fill="url(#copper)"/>
+        <g clip-path="url(#bulletClip)"><g class="b-spin"><path d="M-30 -30 l12 60 M-18 -30 l12 60 M-6 -30 l12 60 M6 -30 l12 60 M-42 -30 l12 60" stroke="#7A3F18" stroke-width="2.5" opacity=".45"/></g></g>
+        <path d="M-20 -5 H8 C16 -5 22 -3 26 -1" stroke="#FFE2B8" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".9"/>
+        <path d="M-26 -9 L6 -9 C18 -9 28 -4 32 0 C28 4 18 9 6 9 L-26 9Z" fill="none" stroke="#191C15" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M-20 -9 V9" stroke="#191C15" stroke-width="2"/>
+      </g>
+    </g>
+  </svg>
+  <div class="bubbles"></div>
+</div>
+
+<dialog class="lightbox" id="lightbox">
+  <img alt="">
+  <button type="button" class="lb-close" aria-label="Zatvori">×</button>
+  <button type="button" class="lb-prev" aria-label="Prethodna">‹</button>
+  <button type="button" class="lb-next" aria-label="Sljedeća">›</button>
+</dialog>
+</body>
+</html>
