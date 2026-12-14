@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3EEE3">
+<meta name="description" content="Ture quadom, buggyjem ili G-Classom kroz šumske puteve oko Kruhara kod Sanskog Mosta. Vođena ili samostalna tura, prema iskustvu, ruti i dogovoru.">
+<title>4×4 ture · OlivElephant</title>
+<link rel="icon" href="media/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Big+Shoulders+Stencil+Display:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+<script defer src="js/main.js"></script>
+<script defer src="js/trajectory.js"></script>
+<script defer src="js/pages.js"></script>
+<script defer src="js/drive.js"></script>
+</head>
+<body data-page="ture">
+<a class="skip" href="#main">Preskoči na sadržaj</a>
+
+<header class="top" id="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html" aria-label="OlivElephant, početna">
+      <span class="brand-mark" aria-hidden="true"></span><span class="brand-name">OlivElephant</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Glavni meni">
+      <a data-nav="streliste" href="streliste.html">Strelište</a><a data-nav="mete" href="mete.html">Mete</a><a data-nav="ture" href="ture.html" aria-current=page>4×4 ture</a><a data-nav="klubhaus" href="klubhaus.html">Klubhaus</a><a data-nav="prenociste" href="prenociste.html">Prenoćište</a>
+      <a class="nav-mobile-only" data-nav="kontakt" href="kontakt.html">Kontakt</a>
+    </nav>
+    <a class="btn btn-signal btn-sm top-cta" href="kontakt.html">
+      <svg class="ico ico-ring" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/><path class="wave w1" d="M15 3.5a6 6 0 0 1 5.5 5.5"/><path class="wave w2" d="M15 7a2.6 2.6 0 0 1 2 2"/></svg>
+      <span>Dogovori posjetu</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Meni"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="phero">
+  <svg class="topo" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="wrap phero-grid">
+    <div class="phero-copy">
+      <p class="crumbs"><a href="index.html">OlivElephant</a><i></i><span>4×4 ture</span></p>
+      <h1><span class="line"><span>Šumski put,</span></span><span class="line"><span>makadam,</span></span><span class="line"><span><span class="hl">čistina.</span></span></span></h1>
+      <p class="phero-lead">Quad, buggy ili G-Class. Turu biraš vođenu ili samostalnu, prema iskustvu, ruti i dogovoru s centrom.</p>
+      <div class="hero-actions"><a class="btn btn-signal" href="#rezervacija">Složi svoju turu</a><a class="btn btn-ghost" href="#vozila">Pogledaj vozila</a></div>
+      <ul class="pfacts"><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>3 vozila</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Vođena ili samostalna</li><li><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg>Ruta po dogovoru</li></ul>
+    </div>
+    <div class="phero-art" data-traj-fire>
+      <figure class="frame frame-main"><span class="frame-tag">Na čistini</span><img src="media/quad6.webp" srcset="media/sm/quad6.webp 640w, media/quad6.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Dva buggyja parkirana na livadi uz šumu"></figure>
+      <figure class="snap ps-1"><span class="tape"></span><img src="media/quad3.webp" srcset="media/sm/quad3.webp 640w, media/quad3.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Zeleni buggy sa četiri sjedišta"><figcaption>Buggy</figcaption></figure>
+      <figure class="snap ps-2"><span class="tape"></span><img src="media/quad5.webp" srcset="media/sm/quad5.webp 640w, media/quad5.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Quad na travi"><figcaption>Quad</figcaption></figure>
+      <div class="stamp-badge" style="left:-3%;top:36%">4×4<small>quad · buggy · G</small></div>
+      <svg class="launch launch-start" data-traj-start data-x="54" data-y="76" viewBox="0 0 260 100" aria-hidden="true">
+        <path d="M0 78 H260" stroke="#191C15" stroke-width="3"/>
+        <g class="chk"><rect x="110" y="18" width="12" height="60" fill="#F3EEE3" stroke="#191C15" stroke-width="2.5"/>
+          <path d="M110 18h6v6h-6zM116 24h6v6h-6zM110 30h6v6h-6zM116 36h6v6h-6zM110 42h6v6h-6zM116 48h6v6h-6zM110 54h6v6h-6zM116 60h6v6h-6zM110 66h6v6h-6zM116 72h6v6h-6z" fill="#191C15"/></g>
+        <path d="M150 78 l10 -26 10 26z" fill="#EA5B26" stroke="#191C15" stroke-width="2.5" stroke-linejoin="round"/><path d="M154 68 h12" stroke="#F3EEE3" stroke-width="3"/>
+        <path d="M196 78 l8 -20 8 20z" fill="#EA5B26" stroke="#191C15" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="128" y="96" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#191C15">START</text>
+        <g class="smoke"><circle cx="20" cy="70" r="10"/><circle cx="8" cy="62" r="8"/><circle cx="28" cy="60" r="7"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="xing" data-to="L" data-label="01 · Vozila" data-bubble="&lt;b&gt;Tri vozila&lt;/b&gt;, za svaki nivo iskustva." aria-hidden="true"></div>
+<section class="psec" id="vozila">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num reveal" aria-hidden="true">01</span>
+      <h2 class="h2 reveal">Izaberi vozilo.</h2>
+      <p class="reveal">Klikni na vozilo. Izbor se prenosi u vožnju ispod i u upit za turu.</p>
+    </div>
+    <div class="vgrid" role="tablist" aria-label="Vozilo">
+      <button type="button" class="vcard reveal" role="tab" data-veh="quad" aria-selected="false">
+        <span class="vimg"><img src="media/quad4.webp" srcset="media/sm/quad4.webp 640w, media/quad4.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Quad s narandžastim felgama na livadi" loading="lazy"></span>
+        <span class="vbody"><span class="vt">Quad <small>01</small></span><span class="vd">Okretan i lagan. Za one koji žele osjetiti svaki zavoj i svaku kvrgu šumskog puta.</span><span class="pick"><span>Izaberi</span></span></span>
+      </button>
+      <button type="button" class="vcard reveal" role="tab" data-veh="buggy" aria-selected="true">
+        <span class="vimg"><img src="media/quad1.webp" srcset="media/sm/quad1.webp 640w, media/quad1.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Zeleni buggy na livadi" loading="lazy"></span>
+        <span class="vbody"><span class="vt">Buggy <small>02</small></span><span class="vd">Krov iznad glave i mjesto za suvozača. Dobar izbor za prvu vožnju po šumskom putu.</span><span class="pick"><span>Izaberi</span></span></span>
+      </button>
+      <button type="button" class="vcard reveal" role="tab" data-veh="gclass" aria-selected="false">
+        <span class="vimg"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect x="0" y="0" width="400" height="300" fill="#E9E1D0"/>
+            <circle cx="300" cy="96" r="46" fill="#EA5B26"/>
+            <path d="M0 226 C80 200 160 220 240 206 S 360 200 400 210 V300 H0Z" fill="#B7BE97" stroke="#191C15" stroke-width="3"/>
+            <g transform="translate(0 50)">
+              <path d="M70 150 V108 L86 104 L98 60 H262 L270 104 H318 C328 104 334 110 334 120 V150Z" fill="#4E5D33" stroke="#191C15" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M108 66 H170 V102 H100Z M180 66 H254 L260 102 H180Z" fill="#CFE1E6" stroke="#191C15" stroke-width="3"/>
+              <rect x="60" y="120" width="20" height="12" fill="#191C15"/>
+              <rect x="318" y="112" width="18" height="8" fill="#FFD36B" stroke="#191C15" stroke-width="2"/>
+              <rect x="270" y="56" width="20" height="42" rx="3" fill="#3A3F33" stroke="#191C15" stroke-width="3"/>
+              <g transform="translate(120 156)"><circle r="26" fill="#191C15"/><circle r="11" fill="#9AA08C"/><path d="M0 -11 V11 M-11 0 H11" stroke="#191C15" stroke-width="3"/></g>
+              <g transform="translate(282 156)"><circle r="26" fill="#191C15"/><circle r="11" fill="#9AA08C"/><path d="M0 -11 V11 M-11 0 H11" stroke="#191C15" stroke-width="3"/></g>
+            </g>
+            <text x="20" y="34" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#191C15">FOTOGRAFIJA USKORO</text>
+          </svg></span>
+        <span class="vbody"><span class="vt">G-Class <small>03</small></span><span class="vd">Terenac s karakterom, za udobnu vožnju kroz krajolik. Fotografiju vozila dodajemo uskoro.</span><span class="pick"><span>Izaberi</span></span></span>
+      </button>
+    </div>
+    <div class="drive reveal" data-drive data-veh="buggy">
+      <svg class="drive-svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <span class="drive-tag" data-drive-name>Buggy · šumski put</span>
+      <button type="button" class="drive-gas" data-gas>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path class="needle" d="M12 18l5-6"/></svg>
+        Drži za gas
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="xing" data-to="R" data-label="02 · Tura" data-bubble="Vodič ispred ili &lt;b&gt;ti za volanom&lt;/b&gt;. Ti biraš." aria-hidden="true"></div>
+<section class="psec" id="tura">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num reveal" aria-hidden="true">02</span>
+      <h2 class="h2 reveal">Vođena ili samostalna?</h2>
+      <p class="reveal">Obje ture se dogovaraju s centrom. Razlika je u tome ko bira tempo.</p>
+    </div>
+    <div class="versus reveal" role="radiogroup" aria-label="Vrsta ture">
+      <div class="vs-side" role="radio" tabindex="0" data-mode="Vođena" aria-checked="true">
+        <h3>Vođena</h3>
+        <p>Vodič vozi ispred i bira rutu prema tvom iskustvu.</p>
+        <ul><li>Dobra za prvu vožnju</li><li>Ruta prilagođena iskustvu</li><li>Vodič poznaje teren</li></ul>
+        <span class="chip">Ovo biram</span>
+      </div>
+      <div class="vs-mid" aria-hidden="true">ili</div>
+      <div class="vs-side dark" role="radio" tabindex="0" data-mode="Samostalna" aria-checked="false">
+        <h3>Samostalna</h3>
+        <p>Vozilo i ruta se dogovaraju s centrom, a voziš svojim tempom.</p>
+        <ul><li>Za iskusnije vozače</li><li>Ruta dogovorena unaprijed</li><li>Tvoj tempo</li></ul>
+        <span class="chip">Ovo biram</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="xing" data-to="L" data-label="03 · Kako" data-bubble="Pošalješ upit, &lt;b&gt;centar potvrdi termin&lt;/b&gt;." aria-hidden="true"></div>
+<section class="psec" id="kako">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num reveal" aria-hidden="true">03</span>
+      <h2 class="h2 reveal">Četiri koraka do starta.</h2>
+      
+    </div>
+    <ol class="steps-row reveal">
+      <li><b>01</b>Izaberi vozilo.</li>
+      <li><b>02</b>Izaberi vođenu ili samostalnu turu.</li>
+      <li><b>03</b>Pošalji upit sa željenim datumom.</li>
+      <li><b>04</b>S centrom dogovoriš rutu i termin.</li>
+    </ol>
+    <div style="margin-top:50px">
+    <div class="strip" data-strip><button class="strip-item" data-full="media/quad1.webp"><img src="media/quad1.webp" srcset="media/sm/quad1.webp 640w, media/quad1.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Zeleni buggy na livadi" loading="lazy"></button><button class="strip-item tall" data-full="media/quad5.webp"><img src="media/quad5.webp" srcset="media/sm/quad5.webp 640w, media/quad5.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Quad na travi uz šumu" loading="lazy"></button><button class="strip-item" data-full="media/quad2.webp"><img src="media/quad2.webp" srcset="media/sm/quad2.webp 640w, media/quad2.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Buggy sa strane, na livadi" loading="lazy"></button><button class="strip-item tall" data-full="media/quad4.webp"><img src="media/quad4.webp" srcset="media/sm/quad4.webp 640w, media/quad4.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Quad s narandžastim felgama" loading="lazy"></button><button class="strip-item" data-full="media/quad3.webp"><img src="media/quad3.webp" srcset="media/sm/quad3.webp 640w, media/quad3.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Buggy sa četiri sjedišta" loading="lazy"></button><button class="strip-item" data-full="media/quad6.webp"><img src="media/quad6.webp" srcset="media/sm/quad6.webp 640w, media/quad6.webp 1100w" sizes="(max-width:640px) 55vw, 50vw" decoding="async" alt="Dva buggyja u hladu" loading="lazy"></button></div>
+    </div>
+  </div>
+</section>
+
+<div class="xing xing-last" data-to="R" data-label="04 · Upit" data-bubble="Upit ide &lt;b&gt;na e-mail&lt;/b&gt;, bez registracije." aria-hidden="true"></div>
+<section class="contact pend" id="kontakt">
+  <div class="wrap pend-grid">
+    <form class="builder reveal" id="rezervacija" data-tour-builder onsubmit="return false">
+      <h3>Složi turu</h3>
+      <fieldset class="field"><legend>Vozilo</legend><div class="opts" role="tablist" aria-label="Vozilo"><button type="button" role="tab" data-veh="quad" aria-selected="false">Quad</button><button type="button" role="tab" data-veh="buggy" aria-selected="true">Buggy</button><button type="button" role="tab" data-veh="gclass" aria-selected="false">G-Class</button></div></fieldset>
+      <fieldset class="field"><legend>Tura</legend><div class="opts" role="radiogroup" aria-label="Tura"><button type="button" role="radio" data-mode="Vođena" aria-checked="true">Vođena</button><button type="button" role="radio" data-mode="Samostalna" aria-checked="false">Samostalna</button></div></fieldset>
+      <div class="row2">
+        <label class="field"><span>Željeni datum</span><input type="date" name="date"></label>
+        <div class="field"><span>Broj osoba</span><div class="stepper" data-stepper data-min="1" data-max="12"><button type="button" data-d="-1" aria-label="Manje">−</button><output>2</output><button type="button" data-d="1" aria-label="Više">+</button></div></div>
+      </div>
+      <label class="field"><span>Poruka (nije obavezno)</span><textarea name="msg" placeholder="Iskustvo u vožnji, posebne želje..."></textarea></label>
+      <div class="summary" data-sum aria-live="polite"></div>
+      <a class="btn btn-signal" data-send href="#">Pošalji upit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <small class="hint">Otvara se tvoj e-mail program s popunjenim upitom. Možeš i pozvati: <a href="tel:+38761759795">+387 61 759 795</a>.</small>
+    </form>
+    <div class="endbox" data-traj-hit>
+      <svg class="flag" viewBox="0 0 300 310" aria-hidden="true">
+        <path d="M0 292 H300" stroke="#191C15" stroke-width="4"/>
+        <ellipse cx="120" cy="294" rx="40" ry="6" fill="#191C15" opacity=".15"/>
+        <rect x="112" y="36" width="10" height="258" rx="3" fill="#B97A43" stroke="#191C15" stroke-width="3"/>
+        <circle cx="117" cy="32" r="9" fill="#EA5B26" stroke="#191C15" stroke-width="3"/>
+        <g class="cloth">
+          <rect x="122" y="44" width="150" height="96" fill="#F3EEE3" stroke="#191C15" stroke-width="3"/>
+          <path d="M122 44h25v24h-25zM172 44h25v24h-25zM222 44h25v24h-25zM147 68h25v24h-25zM197 68h25v24h-25zM247 68h25v24h-25zM122 92h25v24h-25zM172 92h25v24h-25zM222 92h25v24h-25zM147 116h25v24h-25zM197 116h25v24h-25zM247 116h25v24h-25z" fill="#191C15"/>
+        </g>
+        <g class="confetti">
+          <rect x="190" y="160" width="10" height="5" fill="#EA5B26" style="--cx:60px;--cy:-120px"/>
+          <rect x="170" y="170" width="8" height="8" fill="#4E5D33" style="--cx:-30px;--cy:-140px"/>
+          <rect x="210" y="170" width="10" height="5" fill="#C9873E" style="--cx:90px;--cy:-60px"/>
+          <rect x="150" y="180" width="6" height="10" fill="#EA5B26" style="--cx:-70px;--cy:-90px"/>
+          <rect x="230" y="190" width="8" height="8" fill="#191C15" style="--cx:40px;--cy:-170px"/>
+          <rect x="180" y="190" width="10" height="5" fill="#C9873E" style="--cx:-100px;--cy:-40px"/>
+        </g>
+        <text x="140" y="190" font-family="Big Shoulders Stencil Display, sans-serif" font-weight="900" font-size="54" fill="#191C15">CILJ</text>
+        <g data-traj-end data-x="0" data-y="0" transform="translate(56 292)"><rect x="-1" y="-1" width="2" height="2" fill="none"/></g>
+      </svg>
+      <div class="stamp" aria-hidden="true">Stigli ste</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="brand brand-light" href="index.html" aria-label="OlivElephant, početna"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">OlivElephant</span></a>
+    <nav class="foot-links" aria-label="Stranice"><a href="streliste.html">Strelište</a><a href="mete.html">Mete</a><a href="ture.html">4×4 ture</a><a href="klubhaus.html">Klubhaus</a><a href="prenociste.html">Prenoćište</a><a href="kontakt.html">Kontakt</a></nav>
+    <div class="social">
+      <a href="https://www.instagram.com/olivelephant_sanskimost/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61582749247260" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap"><p class="foot-note">Sportsko-rekreativni centar · Kruhari, Sanski Most</p></div>
+</footer>
+
+<div class="traj" id="traj" data-mode="upright" aria-hidden="true">
+  <svg class="traj-svg">
+    <defs>
+      <linearGradient id="copper" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F2B675"/><stop offset=".45" stop-color="#C9783A"/><stop offset="1" stop-color="#8A4A1F"/>
+      </linearGradient>
+      <clipPath id="bulletClip"><path d="M-26 -9 L6 -9 C18 -9 28 -4 32 0 C28 4 18 9 6 9 L-26 9Z"/></clipPath>
+    </defs>
+    <path class="traj-ghost"/>
+    <path class="traj-line"/>
+    <g class="bullet"><g class="rider-buggy">
+      <g><circle class="puff" cx="-40" cy="-8" r="7"/><circle class="puff" cx="-40" cy="-8" r="7"/><circle class="puff" cx="-40" cy="-8" r="7"/></g>
+      <g class="chassis">
+        <path d="M-40 -18 L-30 -30 H-10 L2 -54 H28 L34 -30 H44 L48 -18Z" fill="#4E5D33" stroke="#191C15" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M2 -54 L-6 -30 M28 -54 L30 -30" stroke="#191C15" stroke-width="3" fill="none"/>
+        <circle cx="14" cy="-38" r="5.5" fill="#EA5B26" stroke="#191C15" stroke-width="2.5"/>
+        <rect x="42" y="-28" width="7" height="5" rx="1" fill="#FFD36B" stroke="#191C15" stroke-width="2"/>
+        <path d="M-40 -18 H48" stroke="#191C15" stroke-width="3"/>
+      </g>
+      <g transform="translate(-24 -12)"><g class="wheel"><circle r="12" fill="#191C15"/><circle r="5.5" fill="#9AA08C" stroke="#191C15" stroke-width="2"/><path d="M0 -5.5V5.5M-5.5 0H5.5" stroke="#191C15" stroke-width="2"/></g></g><g transform="translate(30 -12)"><g class="wheel"><circle r="12" fill="#191C15"/><circle r="5.5" fill="#9AA08C" stroke="#191C15" stroke-width="2"/><path d="M0 -5.5V5.5M-5.5 0H5.5" stroke="#191C15" stroke-width="2"/></g></g>
+    </g></g>
+  </svg>
+  <div class="bubbles"></div>
+</div>
+
+<dialog class="lightbox" id="lightbox">
+  <img alt="">
+  <button type="button" class="lb-close" aria-label="Zatvori">×</button>
+  <button type="button" class="lb-prev" aria-label="Prethodna">‹</button>
+  <button type="button" class="lb-next" aria-label="Sljedeća">›</button>
+</dialog>
+</body>
+</html>
